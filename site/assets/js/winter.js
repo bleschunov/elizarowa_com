@@ -132,8 +132,14 @@
     xmas.className = 'xmas';
     xmas.setAttribute('aria-hidden', 'true');
     xmas.innerHTML = '<svg class="ornaments" height="170"></svg><div class="branches"></div>';
-    if (header) xmas.style.zIndex = Math.max(0, (parseInt(getComputedStyle(header).zIndex, 10) || 1) - 1);
+    // Страховка: если браузер взял старую копию site.css без новогодних стилей — ничего не рисуем
     document.body.prepend(xmas);
+    if (getComputedStyle(xmas).position !== 'absolute') {
+      xmas.remove();
+      root.classList.remove('winter', 'winter-header', 'winter-plain');
+      return;
+    }
+    if (header) xmas.style.zIndex = Math.max(0, (parseInt(getComputedStyle(header).zIndex, 10) || 1) - 1);
 
     var cv = document.createElement('canvas');
     cv.id = 'w-snow';
