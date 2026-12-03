@@ -115,7 +115,12 @@
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
 
-    ['about', 'requests', 'how', 'formats', 'education', 'reviews', 'experience'].forEach(function (id) {
+    // Разделы берутся из самих ссылок меню: новый пункт подсвечивается без правки скрипта.
+    var tocIds = {};
+    [desktopLinks, mobileLinks].forEach(function (list) {
+      list.forEach(function (l) { tocIds[l.getAttribute('href').slice(1)] = true; });
+    });
+    Object.keys(tocIds).forEach(function (id) {
       var section = document.getElementById(id);
       if (section) observer.observe(section);
     });

@@ -136,3 +136,27 @@ dialog { margin: auto; }
 .article-content table { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; }
 .article-content th,
 .article-content td { border: 1px solid #ede4d3; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+
+/* Раскрывающиеся блоки (<details class="disclosure">): обучения и отзывы на /about */
+.disclosure > summary { list-style: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary:focus-visible { outline: 2px solid #b08d57; outline-offset: 2px; border-radius: 0.75rem; }
+.disclosure .disclosure-chevron { transition: transform 0.2s ease; }
+.disclosure[open] > summary .disclosure-chevron { transform: rotate(180deg); }
+
+/* Названия изданий в блоке «В СМИ» (/blog#media) и в шапке /about: газетный шрифт */
+.media-masthead { font-family: Georgia, "Times New Roman", "PT Serif", serif; letter-spacing: 0.01em; }
+
+/* «Читать дальше» / «Посмотреть все» в анкете на /about: текст кнопки меняется при раскрытии */
+.disclosure > summary.read-more::after { content: "Читать дальше"; }
+.disclosure[open] > summary.read-more::after { content: "Свернуть"; }
+.disclosure > summary.read-more-all::after { content: "Все запросы"; }
+.disclosure[open] > summary.read-more-all::after { content: "Свернуть"; }
+.disclosure[open] > summary.read-more,
+.disclosure[open] > summary.read-more-all { order: 2; }
+
+/* Полный список запросов: точки и две колонки на широком экране */
+.help-list { list-style: none; columns: 1; column-gap: 2rem; }
+.help-list li { position: relative; padding-left: 1rem; margin-bottom: 0.4rem; break-inside: avoid; }
+.help-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 9999px; background: #c8b596; }
+@media (min-width: 640px) { .help-list { columns: 2; } }
