@@ -174,10 +174,16 @@
   }
 
   // ── Calendly → событие в GTM при успешной записи (лендинг /podrostki) ────
-  if (document.querySelector('.calendly-inline-widget')) {
+  if (document.querySelector('.calendly-inline-widget, [data-calendly]')) {
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://calendly.com') return;
       var data = e.data;
+      // Календарь сообщает высоту своей страницы — растягиваем окно, чтобы внутри не было прокрутки
+      if (data && data.event === 'calendly.page_height' && data.payload) {
+        var h = parseInt(data.payload.height, 10);
+        var box = document.querySelector('.calendly-inline-widget, [data-calendly]');
+        if (h > 300 && box) box.style.height = h + 'px';
+      }
       if (data && data.event === 'calendly.event_scheduled') {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
@@ -233,4 +239,33 @@
   }, { passive: true });
   window.addEventListener('scroll', kick, { passive: true });
   kick();
+})();
+
+// Календарь записи на странице ([data-calendly]): грузим Calendly, только когда до него доскроллили
+(function () {
+  var box = document.querySelector('[data-calendly]');
+  if (!box) return;
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = function () {
+      var url = box.getAttribute('data-calendly');
+      window.Calendly.initInlineWidget({ url: url + (url.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1', parentElement: box });
+    };
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(box);
+  } else {
+    load();
+  }
+  if (location.hash === '#zapis') load();
+  window.addEventListener('hashchange', function () { if (location.hash === '#zapis') load(); });
 })();

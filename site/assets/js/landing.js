@@ -61,6 +61,11 @@
 
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    // Календарь сообщает высоту своей страницы — растягиваем окно, чтобы внутри не было прокрутки
+    if (e.data.event === 'calendly.page_height' && e.data.payload) {
+      var h = parseInt(e.data.payload.height, 10);
+      if (h > 300) box.style.height = h + 'px';
+    }
     if (e.data.event === 'calendly.date_and_time_selected') dl.push({ event: 'calendly_time_selected' });
     if (e.data.event === 'calendly.event_scheduled') {
       dl.push({ event: 'calendly_booked', utm_source: utm.get('utm_source'), utm_content: utm.get('utm_content') });

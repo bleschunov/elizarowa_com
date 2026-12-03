@@ -113,9 +113,47 @@
       for (var n = Math.round(W * H / 9000); n > 0; n--) flakes.push(flake(true));
       if (reduce) draw(false);
     }
+    var running = false;
+    function loop() { if (!running) return; draw(true); requestAnimationFrame(loop); }
     resize();
-    if (!reduce) (function loop() { draw(true); requestAnimationFrame(loop); })();
-    return resize;
+    return {
+      resize: resize,
+      set: function (on) {
+        cv.hidden = !on;
+        if (on && !reduce && !running) { running = true; requestAnimationFrame(loop); }
+        if (!on) running = false;
+      }
+    };
+  }
+
+  /* Кнопка «снег вкл/выкл»: в шапке, а на страницах без шапки — в углу экрана. Выбор запоминается. */
+  var SNOW_KEY = 'elizarowa-snow';
+  function snowWanted() { try { return localStorage.getItem(SNOW_KEY) !== 'off'; } catch (e) { return true; } }
+  function addSnowToggle(header, snow) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'w-snow-toggle' + (header ? '' : ' w-snow-toggle--float');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3 9.5l3.3.9-.9 3.3M21 14.5l-3.3-.9.9-3.3M3 14.5l3.3-.9-.9-3.3M21 9.5l-3.3.9.9 3.3"/>' +
+      '<path class="w-snow-off" d="M3 3l18 18"/></svg>';
+    function render(on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Выключить снег' : 'Включить снег');
+      btn.title = on ? 'Выключить снег' : 'Включить снег';
+      btn.classList.toggle('is-off', !on);
+    }
+    btn.addEventListener('click', function () {
+      var on = btn.classList.contains('is-off');
+      try { localStorage.setItem(SNOW_KEY, on ? 'on' : 'off'); } catch (e) {}
+      snow.set(on);
+      render(on);
+    });
+    render(snowWanted());
+    var row = header && (header.querySelector('.lp-top__row') || header.firstElementChild);
+    var toggle = row && row.querySelector('#menu-toggle, .lp-btn');
+    if (toggle && toggle.parentNode === row) row.insertBefore(btn, toggle);
+    else if (row) row.appendChild(btn);
+    else document.body.appendChild(btn);
   }
 
   function mount() {
@@ -154,7 +192,9 @@
     });
 
     var svg = xmas.querySelector('.ornaments'), box = xmas.querySelector('.branches');
-    var resizeSnow = startSnow(cv);
+    var snow = startSnow(cv);
+    snow.set(snowWanted());
+    addSnowToggle(header, snow);
     function layout() {
       var W = document.documentElement.clientWidth;
       LIMIT = header ? offset() - 4 : Infinity;
@@ -163,7 +203,7 @@
     layout();
     if (fixed) window.addEventListener('scroll', placeHeader, { passive: true });
     var t;
-    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { layout(); resizeSnow(); }, 120); });
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { layout(); snow.resize(); }, 120); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

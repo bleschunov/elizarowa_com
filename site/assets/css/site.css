@@ -117,7 +117,7 @@ dialog { margin: auto; }
 .vw-container.is-expanded { width: min(480px, calc(100vw - 48px)); }
 
 /* ── Лендинг: Calendly ──────────────────────────────────────────────────── */
-.calendly-embed { min-width: 320px; height: 700px; }
+.calendly-embed { min-width: 320px; height: 1000px; transition: height .2s ease; }
 
 /* ── Текст статьи ───────────────────────────────────────────────────────── */
 .article-content { color: #374151; font-size: 1.0625rem; line-height: 1.75; }
@@ -254,3 +254,21 @@ html.winter-header body > header.fixed { top: var(--w-top, 0px); }
 .w-drift { position: absolute; top: -7px; left: 14px; width: calc(100% - 28px); height: 13px; z-index: 2; pointer-events: none; filter: drop-shadow(0 -1px 1px rgba(143, 166, 191, .55)); }
 @media (prefers-reduced-motion: reduce) { .xmas .w-ornament, .xmas .w-light { animation: none; } }
 @media print { .xmas, #w-snow, .w-drift { display: none !important; } }
+
+/* Календарь записи на главной */
+.calendly-home { min-width: 0; background: #fff; border-radius: 1rem; overflow: hidden; border: 1px solid #efe7da; text-align: left; }
+.calendly-home iframe { border: 0; }
+
+/* Кнопка «снег вкл/выкл» (её добавляет winter.js только в сезон) */
+.w-snow-toggle { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0;
+  border-radius: 999px; color: #8a6a3f; background: transparent; transition: background-color .2s, color .2s; }
+.w-snow-toggle:hover { background: rgba(184, 147, 90, .15); }
+.w-snow-toggle .w-snow-off { display: none; }
+.w-snow-toggle.is-off { color: #9ca3af; }
+.w-snow-toggle.is-off .w-snow-off { display: inline; }
+.w-snow-toggle--float { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 42px; height: 42px;
+  background: #fffdf9; box-shadow: 0 4px 14px rgba(60, 45, 25, .18); }
+body > header > div > nav { margin-left: auto; }
+body > header > div > .w-snow-toggle { margin-left: auto; margin-right: 4px; }
+@media (min-width: 768px) { body > header > div > .w-snow-toggle { margin-left: 12px; margin-right: 0; } }
+.lp-top__row .w-snow-toggle { margin-left: auto; margin-right: 8px; }
