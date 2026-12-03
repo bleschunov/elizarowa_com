@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Визитка — Екатерина Елизарова</title>
+    <meta name="description" content="Екатерина Елизарова, когнитивно-поведенческий психолог. Контакты и QR-код, чтобы сохранить контакт." />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ekaterina Elizarowa" />
+    <meta property="og:description" content="Personal site and blog of Ekaterina Elizarowa." />
+    <meta property="og:image" content="https://elizarowa.com/preview.png" />
+    <meta property="og:url" content="https://elizarowa.com/vizitka" />
+    <meta property="og:type" content="website" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ekaterina Elizarowa — elizarowa.com" />
+    <meta name="twitter:description" content="Personal site and blog of Ekaterina Elizarowa." />
+    <meta name="twitter:image" content="https://elizarowa.com/preview.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/tailwind.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script src="/assets/js/gtm.js"></script>
+    <script src="/assets/js/main.js" defer></script>
+    <script src="/assets/js/winter.js" defer></script>
+  </head>
+  <body class="font-sans vcard-page text-gray-800 antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSCLD5WH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <!-- Фон: акварели Кати, двигаются с разной глубиной (параллакс) -->
+    <div class="vbg" data-parallax aria-hidden="true">
+      <div class="vbg-layer vbg-art vbg-1" data-depth="0.25"><img src="/images/art/strokes.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-2" data-depth="0.4"><img src="/images/art/crimson-wide.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-3" data-depth="0.65"><img src="/images/art/green.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-4" data-depth="0.5"><img src="/images/art/crimson-tall.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-5" data-depth="0.85"><img src="/images/art/ring.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-6" data-depth="1.1"><img src="/images/art/green-light.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-7" data-depth="1.25"><img src="/images/art/crimson-small.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="vbg-layer vbg-art vbg-8" data-depth="0.95"><img src="/images/art/blue.webp" alt="" loading="lazy" decoding="async" /></div>
+    </div>
+
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-16">
+      <div class="w-full max-w-3xl">
+        <!-- Визитка: по нажатию переворачивается и показывает QR-код -->
+        <div class="vcard" data-vcard>
+          <button type="button" class="vcard-inner" data-vcard-flip aria-pressed="false" aria-label="Перевернуть визитку и показать QR-код">
+            <!-- Лицевая сторона -->
+            <span class="vcard-face vcard-front">
+              <span class="vcard-photo"><img src="/images/kate_main.webp" alt="Екатерина Елизарова" width="1920" height="1280" /></span>
+              <span class="vcard-body">
+                <span class="vcard-mark">elizarowa<span class="text-gold-500">.</span>com</span>
+                <span class="block mt-auto pt-8">
+                  <span class="block text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">Екатерина Елизарова</span>
+                  <span class="vcard-role">Когнитивно-поведенческий психолог</span>
+                  <span class="block mt-1 text-sm text-gray-500">Подростки, родители, взрослые · онлайн</span>
+                </span>
+                <span class="vcard-legal">
+                  <span class="block font-semibold text-gray-700">Самозанятая Елизарова Екатерина Владимировна</span>
+                  <span class="block">Telegram: @ekaterina_elizarowa</span>
+                  <span class="block">www.elizarowa.com</span>
+                </span>
+                <span class="vcard-hint">↻ QR</span>
+              </span>
+            </span>
+            <!-- Оборотная сторона -->
+            <span class="vcard-face vcard-back">
+              <span class="vcard-qr"><img src="/images/vizitka-qr.svg" alt="QR-код с контактом Екатерины Елизаровой" width="69" height="69" /></span>
+              <span class="block">
+                <span class="block text-xs font-semibold uppercase tracking-widest text-gold-600">Отсканируйте, чтобы сохранить контакт</span>
+                <span class="block mt-3 text-2xl font-semibold tracking-tight text-gray-900">Екатерина Елизарова</span>
+                <span class="block mt-1 text-sm text-gray-500">Психолог · elizarowa.com</span>
+              </span>
+              <span class="vcard-hint">↻ назад</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Кнопки под визиткой -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 px-1">
+          <div class="flex flex-wrap gap-3">
+            <a href="/" class="vcard-btn">Сайт →</a>
+            <a href="/assets/elizarova.vcf" download="Екатерина Елизарова.vcf" class="vcard-btn">Сохранить контакт</a>
+            <button type="button" data-contact class="vcard-btn vcard-btn-primary">Записаться</button>
+          </div>
+          <div class="flex gap-2">
+          <a href="https://t.me/ekaterina_elizarowa" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="vcard-social"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="https://www.youtube.com/@ekaterina_elizarowa" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="vcard-social"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.instagram.com/ekelizarova" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="vcard-social"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://www.tiktok.com/@e_elizarowa" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="vcard-social"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Окно «напишите в Telegram» (открывается кнопками с data-contact) -->
+    <dialog id="contact-dialog" class="contact-dialog bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+      <button type="button" data-dialog-close class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors" aria-label="Закрыть">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h3 data-contact-title class="text-xl font-semibold text-gray-800 mb-1 pr-8">Записаться на консультацию</h3>
+      <p data-contact-product class="hidden text-gray-500 text-sm mb-1"></p>
+      <p data-contact-text class="text-gray-600 mt-4 mb-6">Чтобы записаться, напишите мне в Telegram — отвечу и подберём удобное время.</p>
+      <a href="https://t.me/ekaterina_elizarowa" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-beige-700 text-white py-3 rounded-full font-medium hover:bg-beige-800 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span>@ekaterina_elizarowa</span>
+      </a>
+    </dialog>
+  </body>
+</html>

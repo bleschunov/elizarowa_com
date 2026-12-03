@@ -188,3 +188,49 @@
     });
   }
 })();
+
+// Визитка: переворот по нажатию
+(function () {
+  var card = document.querySelector('[data-vcard]');
+  if (!card) return;
+  var btn = card.querySelector('[data-vcard-flip]');
+  btn.addEventListener('click', function () {
+    var flipped = card.classList.toggle('is-flipped');
+    btn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+  });
+})();
+
+// Визитка: параллакс фона (мышь на компьютере, прокрутка и наклон на телефоне)
+(function () {
+  var bg = document.querySelector('[data-parallax]');
+  if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layers = Array.prototype.map.call(bg.querySelectorAll('[data-depth]'), function (el) {
+    return { el: el, depth: parseFloat(el.getAttribute('data-depth')) || 0 };
+  });
+  var tx = 0, ty = 0, x = 0, y = 0, ticking = false;
+  function frame() {
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    var sy = window.scrollY || 0;
+    layers.forEach(function (l) {
+      l.el.style.transform = 'translate3d(' + (x * l.depth * 40).toFixed(1) + 'px,' +
+        (y * l.depth * 40 - sy * l.depth * 0.25).toFixed(1) + 'px,0)';
+    });
+    if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) { requestAnimationFrame(frame); } else { ticking = false; }
+  }
+  function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    tx = (e.clientX / window.innerWidth - 0.5) * -2;
+    ty = (e.clientY / window.innerHeight - 0.5) * -2;
+    kick();
+  }, { passive: true });
+  window.addEventListener('deviceorientation', function (e) {
+    if (e.gamma == null) return;
+    tx = Math.max(-1, Math.min(1, e.gamma / 30)) * -1;
+    ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * -1;
+    kick();
+  }, { passive: true });
+  window.addEventListener('scroll', kick, { passive: true });
+  kick();
+})();

@@ -160,3 +160,97 @@ dialog { margin: auto; }
 .help-list li { position: relative; padding-left: 1rem; margin-bottom: 0.4rem; break-inside: avoid; }
 .help-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 9999px; background: #c8b596; }
 @media (min-width: 640px) { .help-list { columns: 2; } }
+
+/* ---------- Визитка (/vizitka) ---------- */
+.vcard-page { background: #f4f2ee; }
+.vcard { perspective: 1600px; }
+.vcard-inner {
+  position: relative; display: grid; width: 100%; text-align: left;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  cursor: pointer; border-radius: 22px;
+}
+.vcard-inner:focus-visible { outline: 2px solid #b8935a; outline-offset: 6px; }
+.vcard.is-flipped .vcard-inner { transform: rotateY(180deg); }
+.vcard-face {
+  grid-area: 1 / 1; display: flex; position: relative; overflow: hidden; border-radius: 22px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-color: #fffdf9;
+  background-image: repeating-linear-gradient(0deg, rgba(120,100,70,.045) 0 1px, transparent 1px 4px);
+  box-shadow: 0 1px 2px rgba(60,45,25,.08), 0 18px 40px -12px rgba(60,45,25,.25);
+}
+.vcard-front { flex-direction: column; }
+.vcard-photo { display: block; height: 260px; overflow: hidden; background: #8a7357; }
+.vcard-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+.vcard-body { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 40px; position: relative; }
+.vcard-mark { font-size: 15px; font-weight: 600; letter-spacing: .02em; color: #1f2937; }
+.vcard-role { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; color: #374151; }
+.vcard-role::before { content: ""; width: 18px; height: 2px; background: #c08a3e; flex-shrink: 0; }
+.vcard-legal { display: block; margin-top: 28px; font-size: 13px; line-height: 1.6; color: #6b7280; }
+.vcard-hint { position: absolute; right: 18px; bottom: 12px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9ca3af; }
+.vcard-back { transform: rotateY(180deg); flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 36px 28px 44px; text-align: center; }
+.vcard-qr { display: block; width: 200px; padding: 12px; background: #fff; border: 1px solid #eee7dc; border-radius: 4px; }
+.vcard-qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+@media (min-width: 640px) {
+  .vcard-front { flex-direction: row; min-height: 380px; }
+  .vcard-photo { width: 40%; height: auto; flex-shrink: 0; }
+  .vcard-body { padding: 36px 40px 44px; }
+  .vcard-back { flex-direction: row; text-align: left; gap: 40px; padding: 40px 48px; }
+  .vcard-qr { width: 220px; }
+}
+.vcard-btn {
+  display: inline-flex; align-items: center; padding: 10px 20px; border: 1.5px solid #1f2937; border-radius: 999px;
+  font-size: 14px; font-weight: 600; letter-spacing: .02em; color: #1f2937; background: #fffdf9; transition: background-color .2s, color .2s;
+}
+.vcard-btn:hover { background: #1f2937; color: #fff; }
+.vcard-btn-primary { background: #1f2937; color: #fff; }
+.vcard-btn-primary:hover { background: #374151; }
+.vcard-social { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #1f2937; color: #fff; transition: background-color .2s; }
+.vcard-social:hover { background: #8a6a3f; }
+@media (prefers-reduced-motion: reduce) { .vcard-inner { transition: none; } }
+
+/* Фон визитки: параллакс из акварелей */
+.vbg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.vbg-layer { position: absolute; will-change: transform; }
+.vbg-layer > * { display: block; width: 100%; height: auto; transform: rotate(var(--r, 0deg)); animation: vbg-float 14s ease-in-out infinite alternate; }
+.vbg-layer:nth-child(2n) > * { animation-duration: 18s; animation-delay: -6s; }
+.vbg-layer:nth-child(3n) > * { animation-duration: 22s; animation-delay: -11s; }
+.vbg-art { opacity: 1; }
+@keyframes vbg-float {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to   { transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+@media (max-width: 639px) {
+  .vbg-art { opacity: .85; }
+  .vbg-art { min-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .vbg-layer > * { animation: none; } }
+.vbg-1 { left:26%;top:-3%;width:26vw;--r:-6deg; }
+.vbg-2 { right:-9%;top:-6%;width:36vw;--r:8deg; }
+.vbg-3 { left:-7%;top:8%;width:30vw;--r:-10deg; }
+.vbg-4 { left:-4%;bottom:-14%;width:20vw;--r:12deg; }
+.vbg-5 { right:-5%;bottom:-12%;width:32vw;--r:-4deg; }
+.vbg-6 { right:24%;bottom:-6%;width:15vw;--r:10deg; }
+.vbg-7 { left:20%;bottom:6%;width:11vw;--r:-14deg; }
+.vbg-8 { right:16%;top:16%;width:18vw;--r:4deg; }
+
+/* ---------- Новый год (winter.js, с ноября по январь) ---------- */
+html.winter-header body { padding-top: 104px; }
+html.winter-plain body { padding-top: 130px; }
+@media (max-width: 640px) {
+  html.winter-header body { padding-top: 84px; }
+  html.winter-plain body { padding-top: 104px; }
+}
+html.winter-header body > header.fixed { top: var(--w-top, 0px); }
+.xmas { position: absolute; top: 0; left: 0; right: 0; height: 170px; pointer-events: none; z-index: 20; }
+.xmas svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.xmas .branches { position: absolute; inset: 0; overflow: hidden; height: 140px; }
+.xmas .branches img { position: absolute; filter: drop-shadow(0 3px 3px rgba(40, 30, 20, .22)); user-select: none; }
+.xmas .w-ornament { transform-box: view-box; animation: w-sway var(--dur, 5s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+.xmas .w-light { animation: w-twinkle 2.4s ease-in-out infinite alternate; }
+@keyframes w-sway { from { transform: rotate(calc(var(--amp, 4deg) * -1)); } to { transform: rotate(var(--amp, 4deg)); } }
+@keyframes w-twinkle { from { opacity: .35; } to { opacity: 1; } }
+#w-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.vcard { position: relative; }
+.w-drift { position: absolute; top: -7px; left: 14px; width: calc(100% - 28px); height: 13px; z-index: 2; pointer-events: none; filter: drop-shadow(0 -1px 1px rgba(143, 166, 191, .55)); }
+@media (prefers-reduced-motion: reduce) { .xmas .w-ornament, .xmas .w-light { animation: none; } }
+@media print { .xmas, #w-snow, .w-drift { display: none !important; } }

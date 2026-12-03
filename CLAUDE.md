@@ -23,7 +23,12 @@
   CloudFront Function из infra дописывает `/index.html`, редиректит `/about/` → `/about`
   и `www.elizarowa.com` → `https://elizarowa.com`. Внутренние ссылки — без слеша на конце.
 - Шапка, футер, `<head>` и окно `#contact-dialog` **продублированы в каждой странице**.
-  Меняя их, меняйте во всех `site/**/*.html` (кроме `index.html` и `podrostki/` — там своя вёрстка).
+  Меняя их, меняйте во всех `site/**/*.html` (кроме `vizitka/` и `podrostki/` — там своя вёрстка).
+- Главная `/` — страница «Обо мне». `/about` — заглушка с meta-refresh на `/` для старых ссылок.
+- `/vizitka` — визитка с переворотом на QR (`data-vcard`). QR и `assets/elizarova.vcf` меняются вместе:
+  `qrencode -t SVG -l M -m 0 --svg-path -o site/images/vizitka-qr.svg < site/assets/elizarova.vcf`.
+  Фон визитки — Катины акварели `site/images/art/*.webp` (параллакс `[data-parallax]` в main.js).
+- `assets/js/winter.js` — гирлянда, шары и снег, сам включается с 1 ноября по 31 января. Подключён в `<head>` каждой страницы — новым страницам тоже добавлять.
 - `site/assets/js/main.js` — все интерактивы, каждый блок проверяет наличие элементов:
   `[data-contact]` (+ `data-product="…"`) открывает окно «напишите в Telegram»,
   `[data-diploma="путь"]` — просмотр диплома, оглавление и видео-виджет на `/about`.
