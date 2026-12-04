@@ -95,6 +95,7 @@
 /* кейс и отзывы */
 .lp-case { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; max-width: 46rem; }
 .lp-case__who { font-weight: 600; color: var(--accent); }
+.lp-case__note { font-size: .85rem; color: var(--muted, #8C7F78); margin-top: 1rem !important; }
 .lp-case__res { font-weight: 600; color: var(--ink); margin-top: 1rem !important; }
 .lp-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .lp-checks li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 0.6rem; }
