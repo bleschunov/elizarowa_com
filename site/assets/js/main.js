@@ -7,6 +7,25 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  // ── Профиль на b17.ru в ряду соцсетей (после каждой иконки TikTok) ──────────
+  document.querySelectorAll('a[aria-label="TikTok"]').forEach(function (tiktok) {
+    var vcard = tiktok.classList.contains('vcard-social');
+    var size = vcard ? 36 : 18;
+    var link = document.createElement('a');
+    link.href = 'https://www.b17.ru/elizarowa_ekaterina/?prt=1407658';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', 'b17.ru');
+    link.className = vcard ? 'vcard-social vcard-social-img' : 'social-img';
+    var img = document.createElement('img');
+    img.src = 'https://www.b17.ru/img/logo_2022/512_white.png';
+    img.width = size;
+    img.height = size;
+    img.alt = '';
+    link.appendChild(img);
+    tiktok.insertAdjacentElement('afterend', link);
+  });
+
   // ── Мобильное меню в шапке ────────────────────────────────────────────────
   var menuToggle = document.getElementById('menu-toggle');
   var mobileMenu = document.getElementById('mobile-menu');
